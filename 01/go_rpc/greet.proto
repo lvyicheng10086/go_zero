@@ -1,0 +1,18 @@
+//语法版本
+syntax = "proto3";
+//包定义 对go无效
+package greet;
+//生成go文件的包名
+option go_package="./greet";
+//消息体 需要传输的数据结构
+message Request {
+string ping = 1;
+}
+//消息体 需要传输的数据结构
+message Response {
+string pong = 1;
+}
+//服务名称以及服务定义
+service Greet {
+rpc Ping(Request) returns(Response);
+}
